@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { RuleResult, getWayTypeLabel } from '../models/RuleResult';
 
@@ -18,44 +18,44 @@ export function StatusCard({ result }: Props) {
   const bg = allowed ? GREEN_BG : RED_BG;
 
   return (
-    <View style={[styles.card, { backgroundColor: bg, borderColor: color + '66' }]}>
+    <View className="rounded-2xl border-2 p-6 items-center gap-2" style={{ backgroundColor: bg, borderColor: color + '66' }}>
       {/* Ícone + status */}
       <Ionicons
         name={allowed ? 'checkmark-circle' : 'close-circle'}
         size={72}
         color={color}
       />
-      <Text style={[styles.statusLabel, { color }]}>
+      <Text className="text-3xl font-black tracking-wider" style={{ color }}>
         {allowed ? 'PERMITIDO' : 'PROIBIDO'}
       </Text>
-      <Text style={[styles.wayType, { color }]}>
+      <Text className="text-base font-medium" style={{ color }}>
         {getWayTypeLabel(way_type)}
       </Text>
       {way_name ? (
-        <Text style={[styles.wayName, { color: color + '99' }]}>{way_name}</Text>
+        <Text className="text-sm opacity-60" style={{ color }}>{way_name}</Text>
       ) : null}
 
       {/* Warning */}
       {warning ? (
-        <View style={[styles.warningBox, { backgroundColor: color + '1A' }]}>
+        <View className="flex-row items-start gap-2 rounded-lg p-2.5 mt-1 w-full" style={{ backgroundColor: color + '1A' }}>
           <Ionicons name="warning" size={16} color={color} />
-          <Text style={[styles.warningText, { color }]}>{warning}</Text>
+          <Text className="flex-1 text-sm font-medium leading-5" style={{ color }}>{warning}</Text>
         </View>
       ) : null}
 
       {/* Chips de velocidade e capacete (só quando permitido) */}
       {allowed && (
-        <View style={styles.chips}>
-          <View style={[styles.chip, { backgroundColor: color + '1F' }]}>
+        <View className="flex-row gap-2 mt-2">
+          <View className="flex-row items-center gap-1 rounded-full px-3 py-1" style={{ backgroundColor: color + '1F' }}>
             <Ionicons name="speedometer-outline" size={14} color={color} />
-            <Text style={[styles.chipText, { color }]}>
+            <Text className="text-sm font-medium" style={{ color }}>
               Máx {max_speed_kmh} km/h
             </Text>
           </View>
           {helmet_required && (
-            <View style={[styles.chip, { backgroundColor: color + '1F' }]}>
+            <View className="flex-row items-center gap-1 rounded-full px-3 py-1" style={{ backgroundColor: color + '1F' }}>
               <Ionicons name="shield-checkmark-outline" size={14} color={color} />
-              <Text style={[styles.chipText, { color }]}>Capacete obrigatório</Text>
+              <Text className="text-sm font-medium" style={{ color }}>Capacete obrigatório</Text>
             </View>
           )}
         </View>
@@ -63,59 +63,3 @@ export function StatusCard({ result }: Props) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    borderRadius: 20,
-    borderWidth: 1.5,
-    padding: 24,
-    alignItems: 'center',
-    gap: 8,
-  },
-  statusLabel: {
-    fontSize: 30,
-    fontWeight: '900',
-    letterSpacing: 2,
-  },
-  wayType: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
-  wayName: {
-    fontSize: 13,
-  },
-  warningBox: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    borderRadius: 10,
-    padding: 10,
-    marginTop: 4,
-    width: '100%',
-  },
-  warningText: {
-    flex: 1,
-    fontSize: 13,
-    fontWeight: '500',
-    lineHeight: 18,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 8,
-    justifyContent: 'center',
-  },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  chipText: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-});
